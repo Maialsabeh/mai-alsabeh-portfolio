@@ -713,6 +713,27 @@
             transform: scale(1.03);
         }
 
+        /* 2 rows of 3 images */
+        .proc-grid-2x3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(2, auto);
+            gap: 1rem;
+        }
+
+        .proc-grid-2x3 img {
+            width: 100%;
+            height: auto;
+            display: block;
+            cursor: pointer;
+            transition: transform 0.3s;
+            object-fit: cover;
+        }
+
+        .proc-grid-2x3 img:hover {
+            transform: scale(1.03);
+        }
+
         /* Contact/Footer */
         .footer {
             background: var(--primary);
@@ -863,7 +884,7 @@
             .honors-grid { grid-template-columns: 1fr; }
             .quality-creds { flex-direction: column; align-items: center; }
             .procedure-row { padding: 2rem; }
-            .proc-row-3, .proc-row-4, .proc-grid-3x3, .proc-row-3-images { grid-template-columns: 1fr; }
+            .proc-row-3, .proc-row-4, .proc-grid-3x3, .proc-row-3-images, .proc-grid-2x3 { grid-template-columns: 1fr; }
         }
     </style>
 </head>
