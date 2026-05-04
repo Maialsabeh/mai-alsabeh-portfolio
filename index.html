@@ -1,0 +1,1401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Mai Alsabeh | Restorative & Aesthetic Dentistry Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a1a1a;
+            --secondary: #c9a96e;
+            --accent: #8b7355;
+            --light: #faf9f7;
+            --cream: #f5f0eb;
+            --text: #2c2c2c;
+            --text-light: #6b6b6b;
+            --border: #e8e4df;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: var(--light);
+            color: var(--text);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(250, 249, 247, 0.95);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            padding: 1rem 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .nav-logo img {
+            height: 45px;
+            width: auto;
+        }
+
+        .nav-logo-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            font-weight: 500;
+            letter-spacing: 2px;
+            color: var(--primary);
+            line-height: 1.3;
+        }
+
+        .nav-logo-text span {
+            display: block;
+            font-size: 0.65rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--secondary);
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 400;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--secondary);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover { color: var(--secondary); }
+        .nav-links a:hover::after { width: 100%; }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(135deg, var(--light) 0%, var(--cream) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 800px;
+            height: 800px;
+            border: 1px solid var(--border);
+            border-radius: 50%;
+            opacity: 0.5;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 600px;
+            height: 600px;
+            border: 1px solid var(--border);
+            border-radius: 50%;
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            padding: 0 2rem;
+        }
+
+        .hero-subtitle {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1rem;
+            font-style: italic;
+            color: var(--secondary);
+            letter-spacing: 4px;
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards 0.3s;
+        }
+
+        .hero h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            font-weight: 300;
+            line-height: 1.15;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards 0.6s;
+        }
+
+        .hero h1 em {
+            font-style: italic;
+            color: var(--secondary);
+        }
+
+        .hero-desc {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            max-width: 550px;
+            margin: 0 auto 2.5rem;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards 0.9s;
+        }
+
+        /* Quality Credentials */
+        .quality-creds {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 3rem;
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards 1.2s;
+            flex-wrap: wrap;
+        }
+
+        .quality-item {
+            text-align: center;
+            padding: 1.2rem 2rem;
+            border: 1px solid var(--border);
+            min-width: 200px;
+            transition: all 0.3s;
+        }
+
+        .quality-item:hover {
+            border-color: var(--secondary);
+            background: rgba(201, 169, 110, 0.05);
+        }
+
+        .quality-icon {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+            line-height: 1;
+        }
+
+        .quality-label {
+            font-size: 0.65rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-light);
+            line-height: 1.5;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 3rem;
+            left: 50%;
+            transform: translateX(-50%);
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards 1.5s, bounce 2s infinite 2s;
+        }
+
+        .scroll-indicator span {
+            display: block;
+            width: 1px;
+            height: 60px;
+            background: linear-gradient(to bottom, var(--secondary), transparent);
+            margin: 0 auto;
+        }
+
+        .scroll-indicator p {
+            font-size: 0.6rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--text-light);
+            margin-top: 1rem;
+        }
+
+        /* Section Styling */
+        section {
+            padding: 6rem 4rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-tag {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 0.9rem;
+            font-style: italic;
+            color: var(--secondary);
+            letter-spacing: 3px;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 300;
+            color: var(--primary);
+            line-height: 1.2;
+        }
+
+        .section-title em {
+            font-style: italic;
+            color: var(--secondary);
+        }
+
+        .section-divider {
+            width: 40px;
+            height: 1px;
+            background: var(--secondary);
+            margin: 2rem auto;
+        }
+
+        /* About Section */
+        .about {
+            background: var(--cream);
+            max-width: 100%;
+            padding: 6rem 4rem;
+        }
+
+        .about-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .about-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .about-header h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.2rem;
+            font-weight: 400;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .about-header p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            max-width: 700px;
+            margin: 0 auto;
+            font-weight: 300;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .about-column h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            font-weight: 500;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .about-list {
+            list-style: none;
+        }
+
+        .about-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.8rem;
+            margin-bottom: 1rem;
+            font-size: 0.85rem;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        .about-list li::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            background: var(--secondary);
+            transform: rotate(45deg);
+            margin-top: 0.5rem;
+            flex-shrink: 0;
+        }
+
+        .honors-box {
+            margin-top: 3rem;
+            padding: 2rem;
+            background: white;
+            border: 1px solid var(--border);
+        }
+
+        .honors-box h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            font-weight: 500;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .honors-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            text-align: center;
+        }
+
+        .honor-item {
+            padding: 1rem;
+        }
+
+        .honor-item .icon {
+            font-size: 1.5rem;
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .honor-item p {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            line-height: 1.5;
+        }
+
+        /* Cases Section */
+        .cases {
+            background: var(--light);
+        }
+
+        .case-card {
+            margin-bottom: 6rem;
+            background: white;
+            border-radius: 2px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.04);
+            transition: transform 0.4s, box-shadow 0.4s;
+        }
+
+        .case-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+        }
+
+        .case-header {
+            padding: 3rem 4rem;
+            background: linear-gradient(135deg, var(--primary) 0%, #2d2d2d 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .case-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 400px;
+            height: 400px;
+            border: 1px solid rgba(201, 169, 110, 0.2);
+            border-radius: 50%;
+        }
+
+        .case-number {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 4rem;
+            font-weight: 300;
+            color: rgba(201, 169, 110, 0.3);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .case-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            font-weight: 400;
+            margin-bottom: 0.5rem;
+        }
+
+        .case-meta {
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--secondary);
+            opacity: 0.8;
+        }
+
+        .case-body {
+            padding: 3rem 4rem;
+        }
+
+        .case-description {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+            max-width: 700px;
+        }
+
+        /* Case Highlights - CENTERED */
+        .case-highlights {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .case-highlights h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            letter-spacing: 2px;
+        }
+
+        .treatment-tags {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.8rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .tag {
+            padding: 0.4rem 1rem;
+            border: 1px solid var(--border);
+            font-size: 0.7rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--text-light);
+            transition: all 0.3s;
+            cursor: default;
+        }
+
+        .tag:hover {
+            background: var(--secondary);
+            color: white;
+            border-color: var(--secondary);
+        }
+
+        /* BEFORE/AFTER TABLE */
+        .ba-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .ba-table td {
+            width: 50%;
+            padding: 0.5rem;
+            vertical-align: top;
+        }
+
+        .ba-table .ba-header {
+            text-align: center;
+            padding: 0.5rem;
+            background: var(--primary);
+            color: white;
+            font-size: 0.75rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .ba-table .ba-header.before {
+            background: #2d2d2d;
+        }
+
+        .ba-table .ba-header.after {
+            background: var(--secondary);
+        }
+
+        .ba-table img {
+            width: 100%;
+            display: block;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .ba-table img:hover {
+            transform: scale(1.02);
+        }
+
+        /* PROCEDURES SECTION - FULL WIDTH ROWS */
+        .procedures {
+            background: var(--cream);
+            max-width: 100%;
+            padding: 6rem 4rem;
+        }
+
+        .procedures-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .procedure-row {
+            background: white;
+            padding: 4rem;
+            margin-bottom: 3rem;
+            border: 1px solid var(--border);
+            transition: all 0.4s;
+        }
+
+        .procedure-row:hover {
+            border-color: var(--secondary);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.06);
+        }
+
+        .procedure-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .procedure-icon {
+            width: 50px;
+            height: 50px;
+            border: 1px solid var(--secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            color: var(--secondary);
+        }
+
+        .procedure-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.6rem;
+            font-weight: 400;
+            margin-bottom: 0.8rem;
+            color: var(--primary);
+        }
+
+        .procedure-desc {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            line-height: 1.7;
+            margin-bottom: 2rem;
+            max-width: 800px;
+        }
+
+        /* 3 images side by side */
+        .proc-row-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+
+        .proc-row-3 img {
+            width: 100%;
+            height: auto;
+            display: block;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .proc-row-3 img:hover {
+            transform: scale(1.03);
+        }
+
+        /* 4 images in single horizontal row */
+        .proc-row-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+        }
+
+        .proc-row-4 img {
+            width: 100%;
+            height: auto;
+            display: block;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .proc-row-4 img:hover {
+            transform: scale(1.03);
+        }
+
+        /* Vertical stack - full scale natural images */
+        .proc-vertical {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .proc-vertical img {
+            width: 100%;
+            height: auto;
+            display: block;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .proc-vertical img:hover {
+            transform: scale(1.02);
+        }
+
+        /* 9 images - 3 rows of 3 */
+        .proc-grid-3x3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+
+        .proc-grid-3x3 img {
+            width: 100%;
+            height: auto;
+            display: block;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .proc-grid-3x3 img:hover {
+            transform: scale(1.03);
+        }
+
+        /* 3 images side by side */
+        .proc-row-3-images {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+
+        .proc-row-3-images img {
+            width: 100%;
+            height: auto;
+            display: block;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .proc-row-3-images img:hover {
+            transform: scale(1.03);
+        }
+
+        /* Contact/Footer */
+        .footer {
+            background: var(--primary);
+            color: white;
+            padding: 4rem 4rem 3rem;
+        }
+
+        .footer-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            font-weight: 400;
+            letter-spacing: 3px;
+            margin-bottom: 1rem;
+        }
+
+        .footer-brand h3 span {
+            color: var(--secondary);
+        }
+
+        .footer-brand p {
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.6);
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .footer-brand .tagline {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1rem;
+            color: var(--secondary);
+        }
+
+        .footer-column h4 {
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+        }
+
+        .footer-column p,
+        .footer-column a {
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.5);
+            line-height: 2.2;
+            text-decoration: none;
+            display: block;
+            transition: color 0.3s;
+        }
+
+        .footer-column a:hover {
+            color: var(--secondary);
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+        }
+
+        .footer-bottom p {
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.3);
+        }
+
+        /* Lightbox */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.92);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .lightbox img {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            nav { padding: 1rem 2rem; }
+            .nav-links { display: none; }
+            section { padding: 4rem 2rem; }
+            .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+            .case-header, .case-body { padding: 2rem; }
+            .ba-table td { display: block; width: 100%; }
+            .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+            .honors-grid { grid-template-columns: 1fr; }
+            .quality-creds { flex-direction: column; align-items: center; }
+            .procedure-row { padding: 2rem; }
+            .proc-row-3, .proc-row-4, .proc-grid-3x3, .proc-row-3-images { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+        <span class="lightbox-close">&times;</span>
+        <img id="lightbox-img" src="" alt="">
+    </div>
+
+    <nav>
+        <div class="nav-logo">
+            <img src="portfolio_v4_images/logo.jpg" alt="Dr. Mai Alsabeh Logo">
+            <div class="nav-logo-text">
+                DR. MAI ALSABEH
+                <span>Restorative & Aesthetic Dentistry</span>
+            </div>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#about">Profile</a></li>
+            <li><a href="#cases">Cases</a></li>
+            <li><a href="#procedures">Procedures</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <p class="hero-subtitle">Saudi Board Certified | Senior Registrar</p>
+            <h1>Precision <em>Restoration</em><br>Artistic Transformation</h1>
+            <p class="hero-desc">Where clinical excellence meets aesthetic mastery. Delivering comprehensive full-mouth rehabilitation, smile transformations, and evidence-based restorative outcomes.</p>
+
+            <div class="quality-creds">
+                <div class="quality-item">
+                    <div class="quality-icon">&#9733;</div>
+                    <div class="quality-label">Saudi Board in Restorative<br>Dentistry Certified</div>
+                </div>
+                <div class="quality-item">
+                    <div class="quality-icon">&#9874;</div>
+                    <div class="quality-label">Department Head<br>in TGH</div>
+                </div>
+                <div class="quality-item">
+                    <div class="quality-icon">&#9733;</div>
+                    <div class="quality-label">Sector Head<br>in RC2</div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span></span>
+            <p>Scroll to Explore</p>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="about-container">
+            <div class="about-header">
+                <p class="section-tag">Professional Profile</p>
+                <h3>Dr. Mai Alsabeh</h3>
+                <p>Senior Registrar in Restorative Dentistry with a commitment to clinical excellence, patient-centered care, and continuous professional development. Leading dental services at hospital and sector level within Health Holding (Prev. Ministry of Health).</p>
+            </div>
+
+            <div class="about-grid">
+                <div class="about-column">
+                    <h4>Qualifications & Education</h4>
+                    <ul class="about-list">
+                        <li>Saudi Board in Restorative Dentistry, Riyadh Elm University (SCfHS) — 2024</li>
+                        <li>Bachelor of Dentistry, Riyadh Elm University — 2013-2019, Excellent grade with First Class Honors</li>
+                    </ul>
+
+                    <h4 style="margin-top: 2rem;">Leadership & Experience</h4>
+                    <ul class="about-list">
+                        <li>Head of Dental Department, Tumair General Hospital | 2024–Present</li>
+                        <li>Head of Dental Sector, Tumair Sector | 2024–Present</li>
+                        <li>Restorative Dentist, Health Holding (Prev. Ministry of Health) – Riyadh Second Health Cluster | 2024–Present</li>
+                        <li>Saudi Board Residency in Restorative Dentistry, Riyadh Elm University | 2021–2024</li>
+                    </ul>
+                </div>
+
+                <div class="about-column">
+                    <h4>Clinical Expertise</h4>
+                    <ul class="about-list">
+                        <li>Restorative and Operative Dentistry</li>
+                        <li>CAD-CAM Dentistry</li>
+                        <li>Aesthetic & Cosmetic Dentistry</li>
+                        <li>Minimally Invasive Dentistry</li>
+                        <li>Fixed Prosthodontics</li>
+                        <li>Dental Photography</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="honors-box">
+                <h4>Honors & Awards</h4>
+                <div class="honors-grid">
+                    <div class="honor-item">
+                        <div class="icon">&#9733;</div>
+                        <p>Appreciation Award from Dental Executive Administration<br>Riyadh Second Health Cluster</p>
+                    </div>
+                    <div class="honor-item">
+                        <div class="icon">&#9733;</div>
+                        <p>Dean's List of Honors<br>Class of 2019</p>
+                    </div>
+                    <div class="honor-item">
+                        <div class="icon">&#9733;</div>
+                        <p>Individual Continuous Contribution Award<br>Riyadh Elm University</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cases Section -->
+    <section class="cases" id="cases">
+        <div class="section-header">
+            <p class="section-tag">Portfolio</p>
+            <h2 class="section-title">Comprehensive <em>Case Studies</em></h2>
+            <div class="section-divider"></div>
+            <p style="color: var(--text-light); font-size: 0.9rem; max-width: 600px; margin: 0 auto;">Before and after transformations demonstrating multidisciplinary expertise in full-mouth rehabilitation and aesthetic restoration.</p>
+        </div>
+
+        <!-- Case 1 -->
+        <div class="case-card reveal">
+            <div class="case-header">
+                <div class="case-number">01</div>
+                <h3 class="case-title">Full-Mouth Rehabilitation & Smile Transformation</h3>
+                <p class="case-meta">39-Year-Old Patient | Comprehensive Treatment</p>
+            </div>
+            <div class="case-body">
+                <p class="case-description">Patient presented with dissatisfaction regarding existing veneers and crowns characterized by discoloration, canted smile, and asymmetry. Examination revealed direct and indirect restorations in posterior and anterior teeth, RCT-treated upper and lower posterior teeth, missing teeth, and a fixed orthodontic retainer. Comprehensive treatment was executed to achieve overall dentition harmony.</p>
+                <div class="case-highlights">
+                    <h4>Case Highlights</h4>
+                </div>
+                <div class="treatment-tags">
+                    <span class="tag">Veneer Replacement</span>
+                    <span class="tag">Crown Replacement</span>
+                    <span class="tag">Dental Implants</span>
+                    <span class="tag">Implant Crowns</span>
+                    <span class="tag">Direct Composite</span>
+                    <span class="tag">External Bleaching</span>
+                    <span class="tag">Smile Arc Correction</span>
+                    <span class="tag">Cant Correction</span>
+                </div>
+                <table class="ba-table">
+                    <tr>
+                        <td>
+                            <div class="ba-header before">Before</div>
+                            <img src="portfolio_v4_images/case1_1.jpg" alt="Before" onclick="openLightbox(this.src)">
+                        </td>
+                        <td>
+                            <div class="ba-header after">After</div>
+                            <img src="portfolio_v4_images/case1_2.jpg" alt="After" onclick="openLightbox(this.src)">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><img src="portfolio_v4_images/case1_4.jpg" alt="Before" onclick="openLightbox(this.src)"></td>
+                        <td><img src="portfolio_v4_images/case1_3.jpg" alt="After" onclick="openLightbox(this.src)"></td>
+                    </tr>
+                    <tr>
+                        <td><img src="portfolio_v4_images/case1_5.jpg" alt="Before" onclick="openLightbox(this.src)"></td>
+                        <td><img src="portfolio_v4_images/case1_6.jpg" alt="After" onclick="openLightbox(this.src)"></td>
+                    </tr>
+                    <tr>
+                        <td><img src="portfolio_v4_images/case1_8.jpg" alt="Before" onclick="openLightbox(this.src)"></td>
+                        <td><img src="portfolio_v4_images/case1_7.jpg" alt="After" onclick="openLightbox(this.src)"></td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- Case 2 -->
+        <div class="case-card reveal">
+            <div class="case-header">
+                <div class="case-number">02</div>
+                <h3 class="case-title">Post-Endodontic Comprehensive Restoration</h3>
+                <p class="case-meta">29-Year-Old Patient | Multidisciplinary Treatment</p>
+            </div>
+            <div class="case-body">
+                <p class="case-description">Patient referred from the Endodontic clinic following emergency root canal treatment, requiring comprehensive dental rehabilitation. Treatment involved direct and indirect restorations, enameloplasty of anterior incisors, extraction of hopeless teeth with subsequent implant placement, external bleaching, and resin infiltration procedures.</p>
+                <div class="case-highlights">
+                    <h4>Case Highlights</h4>
+                </div>
+                <div class="treatment-tags">
+                    <span class="tag">Post-RCT Restoration</span>
+                    <span class="tag">Enameloplasty</span>
+                    <span class="tag">Tooth Extraction</span>
+                    <span class="tag">Implant Placement</span>
+                    <span class="tag">Implant Crowns</span>
+                    <span class="tag">External Bleaching</span>
+                    <span class="tag">Resin Infiltration</span>
+                    <span class="tag">Direct Restorations</span>
+                </div>
+                <table class="ba-table">
+                    <tr>
+                        <td>
+                            <div class="ba-header before">Before</div>
+                            <img src="portfolio_v4_images/case2_2.jpg" alt="Before" onclick="openLightbox(this.src)">
+                        </td>
+                        <td>
+                            <div class="ba-header after">After</div>
+                            <img src="portfolio_v4_images/case2_1.jpg" alt="After" onclick="openLightbox(this.src)">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><img src="portfolio_v4_images/case2_3.jpg" alt="Before" onclick="openLightbox(this.src)"></td>
+                        <td><img src="portfolio_v4_images/case2_4.jpg" alt="After" onclick="openLightbox(this.src)"></td>
+                    </tr>
+                    <tr>
+                        <td><img src="portfolio_v4_images/case2_5.jpg" alt="Before" onclick="openLightbox(this.src)"></td>
+                        <td><img src="portfolio_v4_images/case2_6.jpg" alt="After" onclick="openLightbox(this.src)"></td>
+                    </tr>
+                    <tr>
+                        <td><img src="portfolio_v4_images/case2_7.jpg" alt="Before" onclick="openLightbox(this.src)"></td>
+                        <td><img src="portfolio_v4_images/case2_8.jpg" alt="After" onclick="openLightbox(this.src)"></td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- Case 3 -->
+        <div class="case-card reveal">
+            <div class="case-header">
+                <div class="case-number">03</div>
+                <h3 class="case-title">Anterior Aesthetic Rehabilitation</h3>
+                <p class="case-meta">20-Year-Old Patient | Function & Aesthetics</p>
+            </div>
+            <div class="case-body">
+                <p class="case-description">Young college student presented with cavitation in all anterior teeth, significantly impacting aesthetics and function. Comprehensive treatment was performed to restore both function and aesthetics using direct composite restorations, indirect porcelain veneers and crowns, root canal treatment, and external bleaching.</p>
+                <div class="case-highlights">
+                    <h4>Case Highlights</h4>
+                </div>
+                <div class="treatment-tags">
+                    <span class="tag">Direct Composite</span>
+                    <span class="tag">Porcelain Veneers</span>
+                    <span class="tag">Porcelain Crowns</span>
+                    <span class="tag">Root Canal Treatment</span>
+                    <span class="tag">External Bleaching</span>
+                    <span class="tag">Anterior Rehabilitation</span>
+                </div>
+                <table class="ba-table">
+                    <tr>
+                        <td>
+                            <div class="ba-header before">Before</div>
+                            <img src="portfolio_v4_images/case3_4.jpg" alt="Before" onclick="openLightbox(this.src)">
+                        </td>
+                        <td>
+                            <div class="ba-header after">After</div>
+                            <img src="portfolio_v4_images/case3_8.jpg" alt="After" onclick="openLightbox(this.src)">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><img src="portfolio_v4_images/case3_1.jpg" alt="Before" onclick="openLightbox(this.src)"></td>
+                        <td><img src="portfolio_v4_images/case3_5.jpg" alt="After" onclick="openLightbox(this.src)"></td>
+                    </tr>
+                    <tr>
+                        <td><img src="portfolio_v4_images/case3_2.jpg" alt="Before" onclick="openLightbox(this.src)"></td>
+                        <td><img src="portfolio_v4_images/case3_6.jpg" alt="After" onclick="openLightbox(this.src)"></td>
+                    </tr>
+                    <tr>
+                        <td><img src="portfolio_v4_images/case3_3.jpg" alt="Before" onclick="openLightbox(this.src)"></td>
+                        <td><img src="portfolio_v4_images/case3_7.jpg" alt="After" onclick="openLightbox(this.src)"></td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- Case 4 -->
+        <div class="case-card reveal">
+            <div class="case-header">
+                <div class="case-number">04</div>
+                <h3 class="case-title">Complex Full-Mouth Reconstruction</h3>
+                <p class="case-meta">48-Year-Old Patient | Implants & Restorations</p>
+            </div>
+            <div class="case-body">
+                <p class="case-description">Patient presented with multiple missing teeth and fractured teeth requiring comprehensive rehabilitation. Examination revealed multiple missing teeth, existing restorations in anterior and posterior teeth, and teeth requiring root canal treatments. Treatment included bone grafts, implant placement, root canal treatments, prefabricated post and core build-ups, direct composite restorations, and indirect crown restorations.</p>
+                <div class="case-highlights">
+                    <h4>Case Highlights</h4>
+                </div>
+                <div class="treatment-tags">
+                    <span class="tag">Bone Grafts</span>
+                    <span class="tag">Dental Implants</span>
+                    <span class="tag">Root Canal Treatment</span>
+                    <span class="tag">Post & Core Build-Up</span>
+                    <span class="tag">Direct Composite</span>
+                    <span class="tag">Indirect Crowns</span>
+                    <span class="tag">Full-Mouth Reconstruction</span>
+                </div>
+                <table class="ba-table">
+                    <tr>
+                        <td>
+                            <div class="ba-header before">Before</div>
+                            <img src="portfolio_v4_images/case4_1.jpg" alt="Before" onclick="openLightbox(this.src)">
+                        </td>
+                        <td>
+                            <div class="ba-header after">After</div>
+                            <img src="portfolio_v4_images/case4_5.jpg" alt="After" onclick="openLightbox(this.src)">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><img src="portfolio_v4_images/case4_2.jpg" alt="Before" onclick="openLightbox(this.src)"></td>
+                        <td><img src="portfolio_v4_images/case4_6.jpg" alt="After" onclick="openLightbox(this.src)"></td>
+                    </tr>
+                    <tr>
+                        <td><img src="portfolio_v4_images/case4_3.jpg" alt="Before" onclick="openLightbox(this.src)"></td>
+                        <td><img src="portfolio_v4_images/case4_7.jpg" alt="After" onclick="openLightbox(this.src)"></td>
+                    </tr>
+                    <tr>
+                        <td><img src="portfolio_v4_images/case4_4.jpg" alt="Before" onclick="openLightbox(this.src)"></td>
+                        <td><img src="portfolio_v4_images/case4_8.jpg" alt="After" onclick="openLightbox(this.src)"></td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROCEDURES SECTION -->
+    <section class="procedures" id="procedures">
+        <div class="section-header">
+            <p class="section-tag">Clinical Excellence</p>
+            <h2 class="section-title">Specialized <em>Procedures</em></h2>
+            <div class="section-divider"></div>
+            <p style="color: var(--text-light); font-size: 0.9rem; max-width: 600px; margin: 0 auto;">Demonstrating technical precision and artistic mastery across a comprehensive range of restorative and aesthetic procedures.</p>
+        </div>
+
+        <div class="procedures-container">
+
+            <!-- 1. Class IV - 3 images side by side -->
+            <div class="procedure-row reveal">
+                <div class="procedure-icon">IV</div>
+                <h3 class="procedure-title">Class IV Direct Anterior Composite Restoration</h3>
+                <p class="procedure-desc">Precision layering technique for anterior composite restorations, achieving seamless integration with natural tooth structure and optimal aesthetic outcomes.</p>
+                <div class="proc-row-3">
+                    <img src="portfolio_v4_images/proc_iv_1.jpg" alt="Step 1" onclick="openLightbox(this.src)">
+                    <img src="portfolio_v4_images/proc_iv_2.jpg" alt="Step 2" onclick="openLightbox(this.src)">
+                    <img src="portfolio_v4_images/proc_iv_3.jpg" alt="Step 3" onclick="openLightbox(this.src)">
+                </div>
+            </div>
+
+            <!-- 2. Resin Infiltration - 3 images side by side -->
+            <div class="procedure-row reveal">
+                <div class="procedure-icon">RI</div>
+                <h3 class="procedure-title">Resin Infiltration</h3>
+                <p class="procedure-desc">Minimally invasive treatment for enamel white spot lesions and early caries, preserving tooth structure while restoring aesthetic appearance.</p>
+                <div class="proc-row-3">
+                    <img src="portfolio_v4_images/proc_ri_1.jpg" alt="Before" onclick="openLightbox(this.src)">
+                    <img src="portfolio_v4_images/proc_ri_2.jpg" alt="During" onclick="openLightbox(this.src)">
+                    <img src="portfolio_v4_images/proc_ri_3.jpg" alt="After" onclick="openLightbox(this.src)">
+                </div>
+            </div>
+
+            <!-- 3. Diastema/Veneers - VERTICAL full scale, order: proc_ve_2, proc_ve_1, proc_ve_3 -->
+            <div class="procedure-row reveal">
+                <div class="procedure-icon">DC</div>
+                <h3 class="procedure-title">Diastema Closure with Porcelain Laminate Veneers</h3>
+                <p class="procedure-desc">Indirect porcelain laminate veneers for precise diastema closure, utilizing advanced smile design principles for natural, harmonious results.</p>
+                <div class="proc-vertical">
+                    <img src="portfolio_v4_images/proc_ve_2.jpg" alt="Preparation" onclick="openLightbox(this.src)">
+                    <img src="portfolio_v4_images/proc_ve_1.jpg" alt="Veneers" onclick="openLightbox(this.src)">
+                    <img src="portfolio_v4_images/proc_ve_3.jpg" alt="Result" onclick="openLightbox(this.src)">
+                </div>
+            </div>
+
+            <!-- 4. Caries Control - 3x3 grid -->
+            <div class="procedure-row reveal">
+                <div class="procedure-icon">CC</div>
+                <h3 class="procedure-title">Caries Control & Build-Up with Direct Composite</h3>
+                <p class="procedure-desc">Comprehensive caries management and direct composite build-up procedures, restoring form and function with biomimetic principles.</p>
+                <div class="proc-grid-3x3">
+                    <img src="portfolio_v4_images/proc_cc_1.jpg" alt="Step 1" onclick="openLightbox(this.src)">
+                    <img src="portfolio_v4_images/proc_cc_2.jpg" alt="Step 2" onclick="openLightbox(this.src)">
+                    <img src="portfolio_v4_images/proc_cc_3.jpg" alt="Step 3" onclick="openLightbox(this.src)">
+                    <img src="portfolio_v4_images/proc_cc_4.jpg" alt="Step 4" onclick="openLightbox(this.src)">
+                    <img src="portfolio_v4_images/proc_cc_5.jpg" alt="Step 5" onclick="openLightbox(this.src)">
+                    <img src="portfolio_v4_images/proc_cc_6.jpg" alt="Step 6" onclick="openLightbox(this.src)">
+                    <img src="portfolio_v4_images/proc_cc_7.jpg" alt="Step 7" onclick="openLightbox(this.src)">
+                    <img src="portfolio_v4_images/proc_cc_8.jpg" alt="Step 8" onclick="openLightbox(this.src)">
+                    <img src="portfolio_v4_images/proc_cc_9.jpg" alt="Step 9" onclick="openLightbox(this.src)">
+                </div>
+            </div>
+
+            <!-- 5. Posterior Composite - 2 rows of 3 -->
+            <div class="procedure-row reveal">
+                <div class="procedure-icon">PC</div>
+                <h3 class="procedure-title">Direct Posterior Composite Restoration</h3>
+                <p class="procedure-desc">High-quality posterior composite restorations with optimal contact points, contour, and occlusal anatomy for long-term functional success.</p>
+                <div class="proc-grid-2x3">
+                    <img src="portfolio_v4_images/proc_pc_1.jpg" alt="Before" onclick="openLightbox(this.src)">
+                    <img src="portfolio_v4_images/proc_pc_2.jpg" alt="During" onclick="openLightbox(this.src)">
+                    <img src="portfolio_v4_images/proc_pc_3.jpg" alt="After" onclick="openLightbox(this.src)">
+                    <img src="portfolio_v4_images/proc_cp_1.jpg" alt="Before" onclick="openLightbox(this.src)">
+                    <img src="portfolio_v4_images/proc_cp_2.jpg" alt="During" onclick="openLightbox(this.src)">
+                    <img src="portfolio_v4_images/proc_cp_3.jpg" alt="After" onclick="openLightbox(this.src)">
+                </div>
+            </div>
+
+            <!-- 6. Crown Preparation - 2 rows of 3 extra images -->
+            <div class="procedure-row reveal">
+                <div class="procedure-icon">CP</div>
+                <h3 class="procedure-title">Crown Preparation & Impression</h3>
+                <p class="procedure-desc">Precision crown preparations with optimal taper, margin design, and tissue management for accurate impressions and ideal restoration fit.</p>
+                <div class="proc-grid-2x3">
+                    <img src="portfolio_v4_images/proc_cp_extra_1.jpg" alt="Preparation 1" onclick="openLightbox(this.src)">
+                    <img src="portfolio_v4_images/proc_cp_extra_2.jpg" alt="Preparation 2" onclick="openLightbox(this.src)">
+                    <img src="portfolio_v4_images/proc_cp_extra_3.jpg" alt="Impression 1" onclick="openLightbox(this.src)">
+                    <img src="portfolio_v4_images/proc_cp_extra_4.jpg" alt="Preparation 3" onclick="openLightbox(this.src)">
+                    <img src="portfolio_v4_images/proc_cp_extra_5.jpg" alt="Preparation 4" onclick="openLightbox(this.src)">
+                    <img src="portfolio_v4_images/proc_cp_extra_6.jpg" alt="Impression 2" onclick="openLightbox(this.src)">
+                </div>
+            </div>
+
+            <!-- 7. CAD/CAM - 4 images horizontal single row -->
+            <div class="procedure-row reveal">
+                <div class="procedure-icon">CAD</div>
+                <h3 class="procedure-title">CAD/CAM Crown Preparation & Cementation</h3>
+                <p class="procedure-desc">Digital workflow integration for CAD/CAM crown fabrication, from digital impression to precise cementation with optimal marginal adaptation.</p>
+                <div class="proc-row-4">
+                    <img src="portfolio_v4_images/proc_cad_1.jpg" alt="Preparation" onclick="openLightbox(this.src)">
+                    <img src="portfolio_v4_images/proc_cad_2.jpg" alt="Scan" onclick="openLightbox(this.src)">
+                    <img src="portfolio_v4_images/proc_cad_3.jpg" alt="Crown" onclick="openLightbox(this.src)">
+                    <img src="portfolio_v4_images/proc_cad_4.jpg" alt="Cementation" onclick="openLightbox(this.src)">
+                </div>
+            </div>
+
+            <!-- 8. Implant Crown - 4 images horizontal single row -->
+            <div class="procedure-row reveal">
+                <div class="procedure-icon">IC</div>
+                <h3 class="procedure-title">Implant Retained Crown Impression & Cementation</h3>
+                <p class="procedure-desc">Specialized impression techniques for implant-retained crowns with precise emergence profile and soft tissue management for optimal aesthetic integration.</p>
+                <div class="proc-row-4">
+                    <img src="portfolio_v4_images/proc_ic_1.jpg" alt="Impression 1" onclick="openLightbox(this.src)">
+                    <img src="portfolio_v4_images/proc_ic_2.jpg" alt="Impression 2" onclick="openLightbox(this.src)">
+                    <img src="portfolio_v4_images/proc_ic_3.jpg" alt="Crown" onclick="openLightbox(this.src)">
+                    <img src="portfolio_v4_images/proc_ic_4.jpg" alt="Cementation" onclick="openLightbox(this.src)">
+                </div>
+            </div>
+
+            <!-- 9. Bleaching - VERTICAL full scale -->
+            <div class="procedure-row reveal">
+                <div class="procedure-icon">BL</div>
+                <h3 class="procedure-title">In-Office External Bleaching</h3>
+                <p class="procedure-desc">Professional in-office bleaching using Opalescence 40% Hydrogen Peroxide for safe, effective, and predictable tooth whitening results.</p>
+                <div class="proc-vertical">
+                    <img src="portfolio_v4_images/proc_bl_1.jpg" alt="Before" onclick="openLightbox(this.src)">
+                    <img src="portfolio_v4_images/proc_bl_2.jpg" alt="During" onclick="openLightbox(this.src)">
+                    <img src="portfolio_v4_images/proc_bl_3.jpg" alt="After" onclick="openLightbox(this.src)">
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer / Contact -->
+    <footer class="footer" id="contact">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h3>DR. MAI <span>ALSABEH</span></h3>
+                <p>Senior Registrar in Restorative Dentistry<br>
+                Saudi Board Certified Specialist<br>
+                Health Holding (Prev. Ministry of Health) – Riyadh Second Health Cluster</p>
+                <p class="tagline">"Where Art Meets Precision in Every Smile"</p>
+            </div>
+            <div class="footer-column">
+                <h4>Contact</h4>
+                <p>Email: maialsabeh@gmail.com</p>
+                <p>Mobile: (+966) 54-061-7142</p>
+                <p>Location: Riyadh, Saudi Arabia</p>
+            </div>
+            <div class="footer-column">
+                <h4>Affiliations</h4>
+                <p>Health Holding</p>
+                <p>Riyadh Second Health Cluster</p>
+                <p>Tumair General Hospital</p>
+                <p>Riyadh Elm University</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>Saudi Board Certified | Senior Registrar | Restorative & Aesthetic Dentistry | Portfolio 2026</p>
+        </div>
+    </footer>
+
+    <script>
+        function openLightbox(src) {
+            document.getElementById('lightbox-img').src = src;
+            document.getElementById('lightbox').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeLightbox();
+            }
+        });
+
+        const reveals = document.querySelectorAll('.reveal');
+
+        const revealOnScroll = () => {
+            reveals.forEach(element => {
+                const windowHeight = window.innerHeight;
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 100;
+
+                if (elementTop < windowHeight - elementVisible) {
+                    element.classList.add('active');
+                }
+            });
+        };
+
+        window.addEventListener('scroll', revealOnScroll);
+        revealOnScroll();
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                nav.style.boxShadow = '0 2px 20px rgba(0,0,0,0.08)';
+            } else {
+                nav.style.boxShadow = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
